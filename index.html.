@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<title>somewhere between us — a college AU</title>
+<style>
+:root{--bg:#0c0c10;--panel:#15151b;--panel2:#1d1d25;--ink:#f3f0f2;--muted:#aaa4ad;--line:#34313a;--accent:#d6b4c5;--accent2:#a89ab9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#302936 0%,#111116 42%,#09090c 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.wrap{width:min(920px,92%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;color:var(--muted);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}.top a{color:inherit;text-decoration:none}
+.hero{min-height:78vh;display:grid;place-items:center;text-align:center;padding:65px 16px 85px;position:relative}.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(3rem,9vw,6.5rem);line-height:.95;letter-spacing:-.055em;margin:0 auto;max-width:760px}.hero h1 em{font-weight:400;color:var(--accent)}.sub{color:var(--muted);max-width:430px;line-height:1.8;margin:25px auto 30px;font-size:.94rem}.pill{border:1px solid #6b5865;background:#211b23;color:#f7eaf1;border-radius:99px;padding:12px 20px;letter-spacing:.08em;font-size:.75rem;text-transform:uppercase}.pill:hover{background:#382b37}.scroll{position:absolute;bottom:25px;color:#77717c;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
+.section{padding:66px 0;border-top:1px solid #ffffff12}.kicker{color:var(--accent);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase}.section h2{font:400 clamp(2rem,5vw,3rem) Georgia,serif;margin:10px 0 12px}.intro{color:var(--muted);line-height:1.8;max-width:600px;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:linear-gradient(145deg,#1c1b22,#111116);border:1px solid var(--line);border-radius:16px;padding:22px}.card small{color:var(--accent);letter-spacing:.15em;text-transform:uppercase}.card h3{font:400 1.65rem Georgia,serif;margin:12px 0 7px}.card p{color:var(--muted);line-height:1.7;margin:0;font-size:.9rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0 16px}.tab{border:1px solid var(--line);background:#141419;color:var(--muted);border-radius:99px;padding:9px 14px;font-size:.78rem}.tab.active{background:#352b37;color:#fff;border-color:#806879}
+.screen{border:1px solid #39343e;background:#101015;border-radius:20px;overflow:hidden;max-width:660px}.screenhead{padding:15px 18px;background:#1a1920;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}.avatar{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#bda5b7,#514759);display:grid;place-items:center;color:#17131a;font-family:Georgia,serif}.screenhead b{display:block;font-size:.88rem}.screenhead span{color:#9b929d;font-size:.72rem}.chat{padding:20px;display:flex;flex-direction:column;gap:11px;min-height:240px}.msg{max-width:82%;padding:11px 14px;border-radius:15px;font-size:.88rem;line-height:1.5}.them{align-self:flex-start;background:#26242c;border:1px solid #37323d;border-bottom-left-radius:4px}.me{align-self:flex-end;background:#584656;color:#fff0f7;border-bottom-right-radius:4px}.time{display:block;text-align:right;color:#c5b4c2;font-size:.62rem;margin-top:5px}.chatnote{color:#817985;font-size:.73rem;text-align:center;padding:0 15px 17px}
+.post{max-width:600px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#15151b}.posttop{padding:14px 16px;display:flex;gap:10px;align-items:center}.posttop b{font-size:.83rem}.posttop small{display:block;color:var(--muted);font-size:.7rem}.postphoto{height:230px;background:linear-gradient(145deg,#2a2831,#65515f 52%,#17151c);display:grid;place-items:center;text-align:center;color:#f2e7ed;font:italic 1.4rem Georgia,serif;padding:25px}.postbody{padding:14px 16px;color:#d6d0d8;line-height:1.7;font-size:.87rem}.postbody strong{color:#fff}
+.chapter{display:grid;grid-template-columns:70px 1fr;gap:18px;padding:19px 0;border-bottom:1px solid #ffffff13}.num{font:1.8rem Georgia,serif;color:var(--accent2)}.chapter h3{margin:0 0 6px;font:400 1.35rem Georgia,serif}.chapter p{margin:0;color:var(--muted);font-size:.85rem;line-height:1.7}.readbtn{margin-top:12px;background:transparent;color:var(--accent);border:0;padding:0;text-decoration:underline;text-underline-offset:4px;font-size:.78rem}
+.storybox{display:none;margin-top:16px;padding:22px;border:1px solid var(--line);background:#141319;border-radius:14px;line-height:1.85;color:#d8d2da}.storybox.show{display:block}.storybox p{margin:0 0 13px}.storybox p:last-child{margin-bottom:0}
+footer{text-align:center;padding:45px 10px 60px;color:#817985;font:italic 1rem Georgia,serif}footer span{color:var(--accent)}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.hero{min-height:76vh}.chat{padding:15px}.msg{max-width:90%}.postphoto{height:190px}}
+</style>
+</head>
+<body>
+<header class="wrap top"><a href="#">SBU / 01</a><span>an almost-love story</span></header>
+<main>
+<section class="hero wrap">
+  <div>
+    <div class="eyebrow">a college alternate universe</div>
+    <h1>somewhere<br><em>between us</em></h1>
+    <p class="sub">tentang dua sahabat, terlalu banyak kopi, obrolan tengah malam, dan perasaan yang diam-diam tumbuh di antara keduanya.</p>
+    <button class="pill" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">enter the story&nbsp; ↘</button>
+  </div>
+  <div class="scroll">scroll to explore · 2026</div>
+</section>
+
+<section class="section wrap" id="story">
+  <div class="kicker">01 — the people</div><h2>Meet the almost-lovers.</h2>
+  <p class="intro">Mereka bilang persahabatan adalah tempat paling aman. Carmen dan James mungkin sudah terlalu nyaman sampai lupa bahwa hati bisa mengubah arti sebuah kebiasaan.</p>
+  <div class="cards">
+    <article class="card"><small>the girl next door</small><h3>Carmen</h3><p>Mahasiswi yang selalu punya rencana, playlist untuk setiap suasana, dan satu orang yang bisa membuat harinya berantakan sekaligus membaik: James.</p></article>
+    <article class="card"><small>the boy who stays</small><h3>James</h3><p>Teman paling berisik sekaligus paling bisa diandalkan. Suka menggoda Carmen, hafal pesanan kopinya, dan selalu punya alasan untuk berjalan pulang bersama.</p></article>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="kicker">02 — their little universe</div><h2>Things that feel like them.</h2>
+  <p class="intro">Pilih salah satu tab untuk mengintip potongan kecil kehidupan mereka.</p>
+  <div class="tabs">
+    <button class="tab active" data-tab="chat">messages</button>
+    <button class="tab" data-tab="post">social feed</button>
+    <button class="tab" data-tab="note">little note</button>
+  </div>
+  <div id="chatPanel" class="screen">
+    <div class="screenhead"><div class="avatar">J</div><div><b>James</b><span>online · probably annoying you</span></div></div>
+    <div class="chat">
+      <div class="msg them">lo di kampus?</div>
+      <div class="msg me">iya. kenapa?</div>
+      <div class="msg them">gue beli dua kopi. kebetulan banget kan kalau lo juga mau.</div>
+      <div class="msg me">kebetulan atau emang sengaja beli dua? 🙄</div>
+      <div class="msg them">jangan bongkar rahasia gue, men.</div>
+    </div>
+    <div class="chatnote">a normal tuesday · 10:42 AM</div>
+  </div>
+  <div id="postPanel" class="post" hidden>
+    <div class="posttop"><div class="avatar">C</div><div><b>carmen.jpg</b><small>campus · 2 hours ago</small></div></div>
+    <div class="postphoto">“accidentally” spending<br>another afternoon together.</div>
+    <div class="postbody">♡ 248 likes<br><strong>carmen.jpg</strong> katanya cuma mau nemenin sebentar. tahu-tahu matahari udah tenggelam.<br><span style="color:#a99eaa">#campusdays #justfriends</span></div>
+  </div>
+  <div id="notePanel" class="card" hidden>
+    <small>saved in drafts · 01:13 AM</small><h3>For no particular reason.</h3><p>James selalu ingat hal-hal kecil. Cara Carmen mengaduk kopi, lagu yang diputar saat sedang gugup, sampai sisi trotoar yang lebih ia suka. Mungkin itu cuma karena mereka sahabat. Mungkin juga bukan.</p>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="kicker">03 — the timeline</div><h2>One chapter at a time.</h2>
+  <p class="intro">Cerita ini baru dimulai. Buka setiap chapter untuk membaca potongan kisah Carmen dan James.</p>
+  <div class="chapter"><div class="num">01</div><div><h3>The Usual Seat</h3><p>Satu meja kantin, dua minuman, dan kebiasaan yang mulai terasa berbeda.</p><button class="readbtn" onclick="toggleStory(1)">read chapter ↗</button></div></div>
+  <div id="chapter1" class="storybox">
+    <p>Meja dekat jendela kantin selalu jadi milik mereka setiap Selasa. Carmen datang dengan laptop dan setumpuk catatan, sementara James muncul lima menit kemudian sambil membawa dua iced coffee.</p>
+    <p>“Pesanan lo. Less ice, extra shot,” katanya, meletakkan gelas di samping laptop Carmen.</p>
+    <p>“Gue nggak minta.”</p><p>“Gue juga nggak nanya.”</p>
+    <p>Carmen mendengus, tapi tetap tersenyum. James sudah kembali bercerita tentang kelas paginya, seolah mengingat pesanan seseorang bukan hal yang istimewa. Dan mungkin, bagi James, memang sudah jadi kebiasaan.</p>
+  </div>
+  <div class="chapter"><div class="num">02</div><div><h3>Not Just a Ride Home</h3><p>Hujan turun setelah kelas selesai. James punya satu payung dan alasan untuk berjalan lebih pelan.</p><button class="readbtn" onclick="toggleStory(2)">read chapter ↗</button></div></div>
+  <div id="chapter2" class="storybox">
+    <p>“Payung lo kecil banget,” protes Carmen saat mereka keluar dari gedung fakultas.</p>
+    <p>“Ya udah, lo mau kehujanan?” James mengangkat payung sedikit lebih tinggi, memastikan Carmen tidak terkena tempias.</p>
+    <p>Mereka berjalan berdampingan. Bahu mereka sesekali bersentuhan, dan James terus bercerita tentang hal-hal random sampai Carmen lupa kalau perjalanan ke halte biasanya cuma tujuh menit.</p>
+    <p>“Makasih udah nganterin,” kata Carmen.</p><p>“Kapan pun,” jawab James, terlalu cepat untuk terdengar seperti basa-basi.</p>
+  </div>
+  <div class="chapter"><div class="num">03</div><div><h3>The Jealousy Thing</h3><p>Ketika seseorang mulai mendekati Carmen, James mendadak jadi ahli mencari alasan untuk ikut.</p><button class="readbtn" onclick="toggleStory(3)">read chapter ↗</button></div></div>
+  <div id="chapter3" class="storybox">
+    <p>James biasanya santai. Tapi sore itu, saat melihat Carmen tertawa bersama senior dari klub kampus, ia mendadak punya banyak hal untuk dilakukan di dekat mereka.</p>
+    <p>“James? Lo ngapain di sini?” tanya Carmen.</p><p>“Lewat.”</p><p>“Ini gedung fakultas gue.”</p><p>“Iya. Kampus kan punya banyak jalan.”</p>
+    <p>Carmen menahan tawa. James memasukkan tangan ke saku jaketnya. Ia belum tahu harus menyebut perasaan itu apa, jadi untuk sementara ia memilih berjalan pulang di samping Carmen.</p>
+  </div>
+  <div class="chapter"><div class="num">04</div><div><h3>Somewhere Between Us</h3><p>Dua sahabat akhirnya berhenti pura-pura tidak tahu. Dan kali ini, James datang tanpa alasan cadangan.</p><button class="readbtn" onclick="toggleStory(4)">read chapter ↗</button></div></div>
+  <div id="chapter4" class="storybox">
+    <p>“Carmen, gue mau ngomong sesuatu.” James berdiri di depan perpustakaan, menggenggam tali tasnya sendiri.</p>
+    <p>“Tumben serius.”</p><p>“Gue suka sama lo. Bukan cuma sebagai teman. Dan gue nggak mau bikin lo nggak nyaman, jadi kalau lo butuh waktu, gue ngerti.”</p>
+    <p>Carmen terdiam sebentar. Lalu ia tersenyum kecil. “James, lo tahu nggak kenapa gue selalu nyisain kursi di sebelah gue?”</p>
+    <p>James menggeleng.</p><p>“Karena gue selalu berharap lo yang datang.”</p>
+    <p>Untuk pertama kalinya, James kehabisan kata-kata. Lalu mereka tertawa—sedikit gugup, sedikit lega. Besok mungkin mereka masih akan saling mengejek, masih berebut playlist, masih membeli dua kopi. Hanya saja, sekarang mereka tahu: perasaan itu ternyata sudah lama punya tempat di antara mereka.</p>
+    <p><em>Somewhere between us, they finally found each other.</em></p>
+  </div>
+</section>
+</main>
+<footer>made of little moments & a little courage<br><span>somewhere between us</span> · end credits</footer>
+<script>
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const t=btn.dataset.tab;
+ document.getElementById('chatPanel').hidden=t!=='chat';
+ document.getElementById('postPanel').hidden=t!=='post';
+ document.getElementById('notePanel').hidden=t!=='note';
+}));
+function toggleStory(n){const el=document.getElementById('chapter'+n);el.classList.toggle('show');if(el.classList.contains('show'))el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+</script>
+</body>
+      </html>
